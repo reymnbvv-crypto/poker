@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#13111b">
+    <meta name="description" content="從兩張手牌選一張對決。與演算法練習讀牌，或和朋友在同一台裝置交替出牌。">
+    <title>盲牌對決</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" data-action="home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>盲牌對決</span>
+        </a>
+        <nav class="header-actions" aria-label="牌桌導覽">
+          <button class="button button-quiet" type="button" data-action="home" id="home-link" hidden>返回選單</button>
+          <button class="button button-outline button-small" type="button" data-action="rules">
+            <span class="help-icon" aria-hidden="true">?</span> 遊戲規則
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell" id="app">
+      <noscript><p class="noscript">請開啟 JavaScript 以開始遊戲。</p></noscript>
+    </main>
+
+    <dialog id="rules-dialog" class="info-dialog" aria-labelledby="rules-title">
+      <div class="dialog-heading">
+        <h2 id="rules-title">遊戲規則</h2>
+        <form method="dialog">
+          <button class="button button-quiet dialog-close" type="submit" aria-label="關閉遊戲規則" autofocus>×</button>
+        </form>
+      </div>
+      <ol class="rules-list">
+        <li><strong>看線索，選一張。</strong>每人手上有兩張牌。對手只能看出幾張是 UP（8～A）、幾張是 DOWN（2～7）。雙方各自蓋下一張，另一張留到下一回合，再補一張。</li>
+        <li><strong>選好牌後再決定是否挑戰。</strong>每人整場有 3 次挑戰機會。每回合兩人輪流決定，雙方都略過就翻牌，贏家得 1 分。發起挑戰會用掉一次機會，對手接受後翻牌，贏家得 2 分。對手讓分時，挑戰者得 1 分，打出的牌維持蓋牌並收走。</li>
+        <li><strong>比牌點，先達 7 分獲勝。</strong>一般是 A 最大、2 最小，只有 2 遇到 A 時獲勝。同點平手，花色一律等值。平手兩人都不得分。每回合交替先手。</li>
+      </ol>
+    </dialog>
+
+    <dialog id="leave-dialog" class="info-dialog" aria-labelledby="leave-title">
+      <h2 id="leave-title">要離開牌桌嗎？</h2>
+      <p>返回選單會結束目前這一局。</p>
+      <form class="stage-actions" method="dialog">
+        <button class="button button-outline" type="submit" autofocus>繼續這局</button>
+        <button class="button button-primary" type="button" data-action="leave">離開牌桌</button>
+      </form>
+    </dialog>
+  </body>
+</html>
