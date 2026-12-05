@@ -7,7 +7,7 @@
 - `bot.mjs` 依自己的牌、公開線索與翻牌紀錄決定出牌和挑戰。
 - `bot.test.mjs` 從玩家視角模擬多局，驗證演算法的每一步符合規則。
 - `index.html` 放置網頁入口與規則說明，`app.mjs` 管理對戰畫面與操作，`styles.css` 管理不同裝置寬度的版面。
-- `.github/workflows/pages.yml` 驗證規則測試後，將 `main` 的網站發布至 GitHub Pages。
+- `.github/workflows/pages.yml` 驗證規則測試後，將 `main` 的網站發布至 GitHub Pages，再檢查公開首頁與靜態檔案。
 
 ## 已完成功能
 
